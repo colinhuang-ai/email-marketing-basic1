@@ -1,0 +1,298 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const courseEntries = await getCollection('course');
+  return courseEntries.map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+// Compute previous and next links dynamically
+const allEntries = await getCollection('course');
+allEntries.sort((a, b) => a.data.order - b.data.order);
+const currentIndex = allEntries.findIndex(item => item.id === entry.id);
+const prev = currentIndex > 0 ? allEntries[currentIndex - 1] : null;
+const next = currentIndex < allEntries.length - 1 ? allEntries[currentIndex + 1] : null;
+---
+
+<Layout 
+  title={`${entry.data.session}: ${entry.data.title}`} 
+  description={entry.data.description}
+>
+  <!-- Chapter Header -->
+  <div style="margin-bottom: 2rem;">
+    <a href="/" style="text-decoration: none; color: var(--accent-cyan); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.25rem; margin-bottom: 1rem;">
+      <span>←</span> Quay lại Trang chủ
+    </a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem;">
+      <span class="badge badge-cyan">{entry.data.session}</span>
+      <span class={`badge badge-${entry.data.badgeType}`}>{entry.data.badge}</span>
+    </div>
+    <h1>{entry.data.title}</h1>
+  </div>
+
+  <!-- Markdown Content Renders Here -->
+  <div class="markdown-body">
+    <Content />
+  </div>
+
+  <!-- Conditional Interactive Tools -->
+  
+  <!-- Buổi 4 Tool: B2B Cold Email Generator -->
+  {entry.id === 'session4' && (
+    <div class="tool-box animate-fade-in" id="email-generator-tool">
+      <div class="tool-header">
+        <span style="font-size: 1.5rem;">✍️</span>
+        <div>
+          <h3 style="margin: 0; color: var(--accent-cyan); font-size: 1.25rem;">B2B Shrimp Cold Email Generator</h3>
+          <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Tạo mẫu thư chào hàng tôm xuất khẩu cá nhân hóa bằng tiếng Anh chuyên nghiệp</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="gen-company">Tên công ty đối tác (Company Name)</label>
+          <input type="text" id="gen-company" class="form-control" placeholder="Ví dụ: Global Seafood Imports LLC" value="Global Seafood Imports" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gen-name">Tên người nhận (Recipient Name)</label>
+          <input type="text" id="gen-name" class="form-control" placeholder="Ví dụ: Mr. John Smith" value="John" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="gen-species">Chủng loại tôm (Shrimp Species)</label>
+          <select id="gen-species" class="form-control">
+            <option value="Vannamei (Whiteleg) Shrimp">Tôm thẻ chân trắng (Vannamei)</option>
+            <option value="Black Tiger Shrimp">Tôm sú (Black Tiger)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gen-sizes">Kích cỡ đề xuất (Sizes)</label>
+          <input type="text" id="gen-sizes" class="form-control" placeholder="Ví dụ: 16/20, 21/25, 26/30" value="21/25, 26/30, 31/40" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="gen-certs">Chứng chỉ sở hữu (Certifications)</label>
+          <input type="text" id="gen-certs" class="form-control" placeholder="Ví dụ: ASC, BRC, HACCP" value="ASC, BRC, HACCP" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gen-port">Cảng nhập khẩu của họ (Target Port)</label>
+          <input type="text" id="gen-port" class="form-control" placeholder="Ví dụ: Port of Los Angeles" value="Port of Rotterdam" />
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button class="btn btn-primary" id="generate-email-btn" style="width: 100%;">Tạo Email Chào Hàng</button>
+      </div>
+
+      <div class="tool-result" style="display: none;" id="result-box">
+        <button class="copy-btn" id="copy-email-btn">Copy to Clipboard</button>
+        <div style="font-family: var(--font-heading); font-size: 0.85rem; color: var(--accent-coral); margin-bottom: 0.5rem; font-weight: 700;">Subject Line:</div>
+        <div id="email-subject" style="font-family: monospace; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); font-weight: 600;"></div>
+        <div style="font-family: var(--font-heading); font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 0.5rem; font-weight: 700;">Email Body:</div>
+        <pre id="email-body" style="white-space: pre-wrap; margin-bottom: 0; font-family: monospace; line-height: 1.5; font-size: 0.9rem; color: var(--text-secondary);"></pre>
+      </div>
+    </div>
+  )}
+
+  <!-- Buổi 5 Tool: Global Timezone Scheduler -->
+  {entry.id === 'session5' && (
+    <div class="tool-box animate-fade-in" id="timezone-scheduler-tool">
+      <div class="tool-header">
+        <span style="font-size: 1.5rem;">⏰</span>
+        <div>
+          <h3 style="margin: 0; color: var(--accent-cyan); font-size: 1.25rem;">Global B2B Timezone Scheduler</h3>
+          <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Tính toán giờ đặt lịch gửi email trên n8n theo múi giờ Việt Nam (GMT+7)</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="tz-market">Thị trường xuất khẩu mục tiêu</label>
+          <select id="tz-market" class="form-control">
+            <option value="-5">Mỹ - Bờ Đông (New York, Boston) [GMT-5]</option>
+            <option value="-8">Mỹ - Bờ Tây (Los Angeles, Seattle) [GMT-8]</option>
+            <option value="1">Tây Âu (Tây Ban Nha, Hà Lan, Đức) [GMT+1]</option>
+            <option value="9">Nhật Bản & Hàn Quốc [GMT+9]</option>
+            <option value="8">Trung Quốc [GMT+8]</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tz-local-time">Giờ muốn đối tác nhận thư (Giờ địa phương)</label>
+          <select id="tz-local-time" class="form-control">
+            <option value="9">09:00 AM (Sáng đầu giờ làm)</option>
+            <option value="10" selected>10:00 AM (Giữa sáng)</option>
+            <option value="14">02:00 PM (Đầu giờ chiều)</option>
+            <option value="15">03:00 PM (Giữa chiều)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool-result" id="tz-result-box" style="background: rgba(6, 182, 212, 0.05); border-color: rgba(6, 182, 212, 0.2);">
+        <div style="font-family: var(--font-heading); font-size: 0.85rem; color: var(--accent-coral); margin-bottom: 0.25rem; font-weight: 700; text-transform: uppercase;">Giờ Việt Nam cần đặt trên n8n:</div>
+        <h3 id="tz-vietnam-time" style="font-size: 2rem; color: var(--text-primary); margin: 0.5rem 0;">10:00 PM</h3>
+        <p id="tz-explanation" style="font-size: 0.9rem; margin-bottom: 0; color: var(--text-secondary);"></p>
+      </div>
+    </div>
+  )}
+
+  <!-- Navigation Footer links -->
+  <div class="page-nav-footer">
+    {prev ? (
+      <a href={`/course/${prev.id}`} class="page-nav-link">
+        <span class="page-nav-label">Bài trước</span>
+        <span class="page-nav-title">{prev.data.session}: {prev.data.badge}</span>
+      </a>
+    ) : (
+      <a href="/" class="page-nav-link">
+        <span class="page-nav-label">Bài trước</span>
+        <span class="page-nav-title">Trang chủ</span>
+      </a>
+    )}
+    
+    {next ? (
+      <a href={`/course/${next.id}`} class="page-nav-link next">
+        <span class="page-nav-label">Bài tiếp theo</span>
+        <span class="page-nav-title">{next.data.session}: {next.data.badge}</span>
+      </a>
+    ) : (
+      <a href="/" class="page-nav-link next">
+        <span class="page-nav-label">Bài tiếp theo</span>
+        <span class="page-nav-title">Trang chủ</span>
+      </a>
+    )}
+  </div>
+</Layout>
+
+<!-- Conditional scripts for interactive tools -->
+{entry.id === 'session4' && (
+  <script is:inline>
+    (function() {
+      const genBtn = document.getElementById('generate-email-btn');
+      const resultBox = document.getElementById('result-box');
+      const subjectEl = document.getElementById('email-subject');
+      const bodyEl = document.getElementById('email-body');
+      const copyBtn = document.getElementById('copy-email-btn');
+
+      if (genBtn && resultBox && subjectEl && bodyEl) {
+        genBtn.addEventListener('click', () => {
+          const company = document.getElementById('gen-company').value.trim() || 'your company';
+          const name = document.getElementById('gen-name').value.trim() || 'Purchasing Team';
+          const species = document.getElementById('gen-species').value;
+          const sizes = document.getElementById('gen-sizes').value.trim() || 'various sizes';
+          const certs = document.getElementById('gen-certs').value.trim() || 'HACCP';
+          const port = document.getElementById('gen-port').value.trim() || 'your nearest port';
+
+          const subject = `Direct Supply of Frozen ${species.split(' ')[0]} - ${certs.split(',')[0]} Certified - for ${company}`;
+          
+          const body = `Hi ${name},
+
+I hope this email finds you well.
+
+I noticed that ${company} is a leading importer in your market. I am reaching out to see if you are currently looking for new premium suppliers of ${species}.
+
+We are a direct seafood processor based in Vietnam. Our processing facility is fully equipped with advanced IQF tunnels and holds major international certifications including ${certs}. 
+
+We can supply:
+- Product: Frozen ${species} (HLSO, PD, PTO, HOSO)
+- Sizes: ${sizes} counts/lb
+- Certifications: ${certs}
+- Delivery Terms: FOB Ho Chi Minh or CIF ${port}
+
+Would you be open to reviewing our latest specification sheets and a custom quote based on your current import requirements?
+
+Looking forward to hearing from you.
+
+Best regards,
+
+[Your Name]
+Export Department
+[Your Company Name]
+Website: [Your Clean Domain]`;
+
+          subjectEl.innerText = subject;
+          bodyEl.innerText = body;
+          resultBox.style.display = 'block';
+          resultBox.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      if (copyBtn && bodyEl && subjectEl) {
+        copyBtn.addEventListener('click', () => {
+          const textToCopy = `Subject: ${subjectEl.innerText}\n\n${bodyEl.innerText}`;
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = copyBtn.innerText;
+            copyBtn.innerText = 'Copied!';
+            copyBtn.style.background = 'var(--accent-green)';
+            copyBtn.style.borderColor = 'var(--accent-green)';
+            setTimeout(() => {
+              copyBtn.innerText = originalText;
+              copyBtn.style.background = 'rgba(255,255,255,0.05)';
+              copyBtn.style.borderColor = 'var(--border-color)';
+            }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
+)}
+
+{entry.id === 'session5' && (
+  <script is:inline>
+    (function() {
+      const marketSelect = document.getElementById('tz-market');
+      const timeSelect = document.getElementById('tz-local-time');
+      const resultEl = document.getElementById('tz-vietnam-time');
+      const explanationEl = document.getElementById('tz-explanation');
+
+      function calculateTimezone() {
+        if (!marketSelect || !timeSelect || !resultEl || !explanationEl) return;
+
+        const targetGmt = parseInt(marketSelect.value);
+        const targetHour = parseInt(timeSelect.value);
+        
+        // Vietnam is GMT+7
+        // Equation: VN_time = Target_time - Target_GMT + 7
+        let vnHour = targetHour - targetGmt + 7;
+        
+        // Keep hour in 0-23 range
+        let dayOffset = "";
+        if (vnHour >= 24) {
+          vnHour -= 24;
+          dayOffset = " (Cùng ngày)";
+        } else if (vnHour < 0) {
+          vnHour += 24;
+          dayOffset = " (Ngày hôm trước)";
+        }
+
+        const isAm = vnHour < 12 || vnHour === 0;
+        const formattedHour = vnHour === 0 ? 12 : (vnHour > 12 ? vnHour - 12 : vnHour);
+        const displayPeriod = isAm ? "AM" : "PM";
+        const displayHour = `${formattedHour.toString().padStart(2, '0')}:00 ${displayPeriod}`;
+
+        resultEl.innerText = `${displayHour}${dayOffset}`;
+
+        const marketText = marketSelect.options[marketSelect.selectedIndex].text;
+        const localTimeText = timeSelect.options[timeSelect.selectedIndex].text;
+        
+        explanationEl.innerHTML = `Để đối tác ở <strong>${marketText}</strong> nhận được thư vào lúc <strong>${localTimeText}</strong>, bạn cần thiết lập giờ chạy cron-trigger trong n8n là <strong>${displayHour}</strong> theo giờ Việt Nam.`;
+      }
+
+      if (marketSelect && timeSelect) {
+        marketSelect.addEventListener('change', calculateTimezone);
+        timeSelect.addEventListener('change', calculateTimezone);
+        calculateTimezone(); // Init
+      }
+    })();
+  </script>
+)}

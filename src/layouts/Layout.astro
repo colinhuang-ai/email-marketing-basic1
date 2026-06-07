@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Tự động hóa Email Marketing Tôm Đông Lạnh B2B", 
+  description = "Khóa học 5 buổi hướng dẫn tự động hóa tìm kiếm khách hàng và gửi cold email chào hàng xuất khẩu tôm đông lạnh." 
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const cleanPathname = pathname.replace(/\/$/, ""); // Normalize path
+
+const navItems = [
+  { href: "", label: "Trang chủ", icon: "🏠" },
+  { href: "/course/session1", label: "Buổi 1: Định vị & Setup hạ tầng", icon: "🛠️" },
+  { href: "/course/session2", label: "Buổi 2: Web Scraping với n8n", icon: "🕷️" },
+  { href: "/course/session3", label: "Buổi 3: Quét Email Decision Maker", icon: "🎯" },
+  { href: "/course/session4", label: "Buổi 4: Soạn Email & Luồng Gửi", icon: "✍️" },
+  { href: "/course/session5", label: "Buổi 5: Automation & CRM", icon: "🤖" },
+  { href: "/course/bonus", label: "Bonus: Chiến thuật Săn Email", icon: "🔥" }
+];
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="email marketing, b2b export, tôm đông lạnh, n8n, cold email, web scraping, apollo, hunter.io" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-title">Shrimp B2B Outreach</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+          {navItems.map((item) => {
+            const isActive = cleanPathname === item.href || (item.href === "" && cleanPathname === "");
+            return (
+              <a 
+                href={item.href || "/"} 
+                class={`nav-item ${isActive ? 'active' : ''}`}
+                id={`nav-link-${item.href.replace("/", "").replace("/", "-") || 'home'}`}
+              >
+                <span>{item.icon}</span>
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+        
+        <div class="sidebar-footer">
+          <p>© 2026 Shrimp B2B Automation</p>
+          <p>Made for Cold Email Exporters</p>
+        </div>
+      </aside>
+
+      <!-- Mobile navigation toggle -->
+      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle menu">
+        ☰
+      </button>
+
+      <!-- Main Reading Pane -->
+      <main class="main-content animate-fade-in">
+        <slot />
+      </main>
+    </div>
+
+    <script>
+      // Sidebar toggle for mobile responsive layouts
+      const toggleBtn = document.getElementById('mobile-toggle');
+      const sidebar = document.getElementById('sidebar');
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          sidebar.classList.toggle('open');
+          toggleBtn.innerText = sidebar.classList.contains('open') ? '✕' : '☰';
+        });
+        
+        // Close sidebar on clicking nav items for mobile layout
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+          item.addEventListener('click', () => {
+            if (window.innerWidth <= 1024) {
+              sidebar.classList.remove('open');
+              toggleBtn.innerText = '☰';
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

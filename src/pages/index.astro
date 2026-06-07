@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const sessions = [
+  {
+    num: "Buổi 1",
+    title: "Định vị & Setup hạ tầng",
+    desc: "Xác định khách hàng mục tiêu, tìm dữ liệu theo HS Code và cấu hình domain gửi mail tránh spam.",
+    badge: "Hạ tầng",
+    badgeType: "cyan",
+    link: "/course/session1"
+  },
+  {
+    num: "Buổi 2",
+    title: "Web Scraping với n8n",
+    desc: "Khai thác Hidden API và xây dựng luồng n8n cào thông tin công ty thủy sản tự động không bị chặn.",
+    badge: "Scraping",
+    badgeType: "coral",
+    link: "/course/session2"
+  },
+  {
+    num: "Buổi 3",
+    title: "Quét Email Decision Maker",
+    desc: "Sử dụng API Apollo/Hunter để bóc tách chính xác email của Trưởng phòng thu mua, Giám đốc và verify email sống.",
+    badge: "Dữ liệu",
+    badgeType: "green",
+    link: "/course/session3"
+  },
+  {
+    num: "Buổi 4",
+    title: "Soạn Email & Luồng Gửi",
+    desc: "Viết cold email chuẩn B2B xuất khẩu tôm (certifications, size) và thiết lập SMTP/Gmail gửi giãn cách trên n8n.",
+    badge: "Copywriting",
+    badgeType: "cyan",
+    link: "/course/session4"
+  },
+  {
+    num: "Buổi 5",
+    title: "Automation & CRM Setup",
+    desc: "Lên lịch chạy tự động theo múi giờ nước sở tại, đẩy dữ liệu sang CRM (HubSpot/Sheets) và bảo trì IP/Spam filter.",
+    badge: "Tự động hóa",
+    badgeType: "green",
+    link: "/course/session5"
+  },
+  {
+    num: "Bonus",
+    title: "3 Chiến thuật Săn Email",
+    desc: "Chiến thuật cào danh sách triển lãm hội chợ, quét LinkedIn + Apollo, và target theo chứng chỉ ASC/BRC.",
+    badge: "Nâng cao",
+    badgeType: "coral",
+    link: "/course/bonus"
+  }
+];
+---
+
+<Layout 
+  title="Tự động hóa Email Marketing Tôm Đông Lạnh B2B - Outreach Playbook"
+  description="Khóa học thực chiến 5 buổi giúp doanh nghiệp xuất khẩu thủy sản tự động hóa quy trình tìm kiếm khách hàng quốc tế và gửi cold email tỷ lệ chuyển đổi cao."
+>
+  <!-- Hero Banner Section -->
+  <div class="hero-section glass-card" style="padding: 2.5rem; display: flex; gap: 2rem; align-items: center; overflow: hidden; position: relative;">
+    <div style="flex: 1; z-index: 2;">
+      <span class="badge badge-coral" style="margin-bottom: 1rem; font-size: 0.85rem;">B2B Seafood Export</span>
+      <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; background: linear-gradient(135deg, #ffffff 0%, #a5f3fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Tự động hóa Outbound Email<br/>Ngành Tôm Đông Lạnh
+      </h1>
+      <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 550px;">
+        Cẩm nang thực chiến giúp doanh nghiệp thủy sản săn tìm nhà nhập khẩu, nhà phân phối và chuỗi siêu thị tại Mỹ, EU, Nhật Bản thông qua n8n và các công cụ khai thác dữ liệu hiện đại.
+      </p>
+      <div style="display: flex; gap: 1rem;">
+        <a href="/course/session1" class="btn btn-primary">Bắt đầu học ngay</a>
+        <a href="#curriculum" class="btn btn-secondary">Xem lộ trình</a>
+      </div>
+    </div>
+    <div class="hero-image-container" style="flex: 0 0 350px; display: flex; justify-content: center; align-items: center; z-index: 2;">
+      <img 
+        src="/images/shrimp_outreach_banner.png" 
+        alt="Automated Seafood Export Email Outreach System" 
+        style="width: 100%; max-width: 320px; border-radius: 12px; box-shadow: 0 8px 32px rgba(6, 182, 212, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);"
+      />
+    </div>
+    
+    <!-- Background subtle glows -->
+    <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(0,0,0,0) 70%); top: -50px; right: -50px; pointer-events: none;"></div>
+    <div style="position: absolute; width: 200px; height: 200px; background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, rgba(0,0,0,0) 70%); bottom: -50px; left: 50%; pointer-events: none;"></div>
+  </div>
+
+  <!-- Intro Stats / Value Proposition -->
+  <div class="grid-2" style="margin-bottom: 3rem;">
+    <div class="glass-card" style="margin-bottom: 0;">
+      <h3 style="margin-top: 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+        🎯 Tại sao lại là ngành Tôm Đông Lạnh B2B?
+      </h3>
+      <p style="font-size: 0.95rem; line-height: 1.6;">
+        Tệp khách hàng B2B xuất khẩu thủy sản rất đặc thù (Nhà nhập khẩu, siêu thị, nhà máy chế biến). Gửi thư hàng loạt tới hòm thư chung như <code>info@</code> hay <code>sales@</code> sẽ <strong>hoàn toàn thất bại</strong>. Bạn cần tiếp cận trực tiếp <strong>Trưởng phòng thu mua (Purchasing Manager)</strong> hoặc <strong>Giám đốc nguồn cung (Sourcing Director)</strong>.
+      </p>
+    </div>
+    <div class="glass-card" style="margin-bottom: 0;">
+      <h3 style="margin-top: 0; color: var(--accent-coral); display: flex; align-items: center; gap: 0.5rem;">
+        🛠️ Bộ công cụ thực hành tích hợp
+      </h3>
+      <p style="font-size: 0.95rem; line-height: 1.6;">
+        Bên cạnh các bài hướng dẫn chi tiết, cẩm nang tích hợp sẵn các công cụ hữu ích:
+      </p>
+      <ul style="margin-bottom: 0; font-size: 0.9rem; padding-left: 1.25rem;">
+        <li><strong style="color: var(--text-primary)">B2B Cold Email Generator (Buổi 4)</strong>: Tự động hóa soạn thảo email chào hàng tôm xuất khẩu.</li>
+        <li><strong style="color: var(--text-primary)">Global Timezone Scheduler (Buổi 5)</strong>: Lên lịch gửi đúng giờ vàng của khách hàng quốc tế.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Curriculum Grid -->
+  <h2 id="curriculum" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+    <span>📅</span> Lộ trình Đào tạo 5 Buổi Thực Chiến
+  </h2>
+  <p style="margin-bottom: 2rem; max-width: 700px;">
+    Chương trình đi từ xây dựng nền móng hạ tầng gửi thư, thiết lập luồng cào dữ liệu từ các danh bạ thủy sản toàn cầu, bóc tách email người có quyền quyết định và tự động hóa quy trình với n8n.
+  </p>
+
+  <div class="grid-2">
+    {sessions.map((session) => (
+      <a href={session.link} class="glass-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.05em;">{session.num}</span>
+            <span class={`badge badge-${session.badgeType}`}>{session.badge}</span>
+          </div>
+          <h3 style="margin-top: 0; margin-bottom: 0.75rem; font-size: 1.2rem; font-family: var(--font-heading);">{session.title}</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 0; color: var(--text-secondary); line-height: 1.5;">{session.desc}</p>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-cyan);">
+          <span>Đọc bài học</span>
+          <span>→</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .hero-section {
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 768px) {
+    .hero-section {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem !important;
+    }
+    .hero-image-container {
+      flex: 1 1 auto !important;
+    }
+    .hero-section div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-section div div {
+      flex-direction: row !important;
+    }
+  }
+</style>
